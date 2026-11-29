@@ -4,6 +4,16 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="cs-footer">
+      <style dangerouslySetInnerHTML={{ __html: `.cs-install-hint{display:none}
+@media (max-width:768px){
+  .cs-install-hint{display:block;margin-top:6px}
+}
+@media (display-mode:standalone){
+  .cs-install-hint{display:none}
+}
+.cs-install-hint summary{font-size:14px;color:#c4cfda;padding:4px 0;cursor:pointer}
+.cs-install-hint summary:hover{color:var(--copper)}
+.cs-install-hint p{font-size:13px;color:#8fa0b3;margin:6px 0 0;max-width:28ch;line-height:1.5}` }} />
       <div className="cs-container">
         <div className="cs-footer-inner">
           <div className="cs-footer-brand">
@@ -30,6 +40,13 @@ export default function Footer() {
               <Link href="/" prefetch={false}>Home</Link>
               <Link href="/articles/" prefetch={false}>Knowledge Base</Link>
               <Link href="/privacy/" prefetch={false}>Privacy Policy</Link>
+              <details className="cs-install-hint">
+                <summary>Install on your phone</summary>
+                <p>
+                  Android (Chrome): menu, then Install app. iPhone: Share, then
+                  Add to Home Screen.
+                </p>
+              </details>
             </div>
           </div>
         </div>
