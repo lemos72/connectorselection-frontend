@@ -4,6 +4,7 @@ import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ContactClickTracker from '../components/ContactClickTracker';
+import PwaRegister from '../components/PwaRegister';
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
@@ -30,6 +31,16 @@ export const metadata = {
   description:
     'Practical engineering guides for hardware engineers — connector selection, high-speed signal integrity, automotive, EV, FFC/FPC, AI server interconnects, and cable harness design.',
   metadataBase: new URL('https://connectorselection.com'),
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: [{ url: '/favicon.ico' }, { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
+  },
+  appleWebApp: { capable: true, title: 'Connector Selection', statusBarStyle: 'default' },
+};
+
+export const viewport = {
+  themeColor: '#ffffff',
 };
 
 export default function RootLayout({ children }) {
@@ -92,6 +103,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ContactClickTracker />
+        <PwaRegister />
         <Header />
         <main>{children}</main>
         <Footer />
