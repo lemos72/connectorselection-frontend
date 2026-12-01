@@ -365,12 +365,35 @@ export default async function ArticlePage({ params }) {
   // The grid is 3 columns wide, so aim for 6 cards (two full rows). Start with
   // term-overlap matches, top up from the same category, then trim to a
   // multiple of 3 so the last row is never left with an empty block.
-  let relatedArticles = await getRelatedArticlesByTermOverlap(article.slug, 6).catch(() => []);
+  //
+  // The control pages listed in FROZEN_RELATED are kept out of the new-content
+  // experiment: their grid ignores articles published on or after
+  // FROZEN_RELATED_CUTOFF, so new articles do not add links to them.
+  // Remove the slug (or the whole block) once the comparison is finished.
+  const FROZEN_RELATED = [
+    'pcie-add-in-card-bracket-form-factor-guide',
+    'pcie-power-delivery-slot-power-limits-connectors',
+    'usfp-ultra-dense-small-form-factor-pluggable-explained',
+    'crps-ocp-common-redundant-power-supply-connector-standard',
+    'what-is-a-cem-slot-pcie-card-electromechanical-connector-explained',
+    'uqd-uqdb-quick-disconnects-ocp-v2-liquid-cooled-ai-racks',
+    'meta-icepack-icecube-liquid-cooled-102t-network-rack',
+  ];
+  const FROZEN_RELATED_CUTOFF = '2026-11-17';
+  const isFrozen = FROZEN_RELATED.includes(article.slug);
+  const allowRelated = (a) =>
+    !isFrozen || !a.published_date || String(a.published_date).slice(0, 10) < FROZEN_RELATED_CUTOFF;
+
+  let relatedArticles = (
+    await getRelatedArticlesByTermOverlap(article.slug, isFrozen ? 200 : 6).catch(() => [])
+  )
+    .filter(allowRelated)
+    .slice(0, 6);
 
   if (relatedArticles.length < 6 && category?.slug) {
     const have = new Set([article.slug, ...relatedArticles.map((a) => a.slug)]);
     const fill = (await getArticlesByCategorySlug(category.slug).catch(() => []))
-      .filter((a) => !have.has(a.slug))
+      .filter((a) => !have.has(a.slug) && allowRelated(a))
       .slice(0, 6 - relatedArticles.length);
     relatedArticles = relatedArticles.concat(fill);
   }
