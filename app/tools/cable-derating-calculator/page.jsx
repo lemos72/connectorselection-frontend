@@ -5,6 +5,7 @@ import {
   BUNDLE_BANDS,
   INSULATION_RATINGS,
   temperatureFactor,
+  calculateCableDerating,
 } from '../../../lib/cableDerating';
 
 const SITE_URL = 'https://connectorselection.com';
@@ -32,6 +33,15 @@ export const metadata = {
 };
 
 const AMBIENTS = [30, 40, 50, 60, 70, 80, 90, 105];
+
+// Worked example, computed with the same functions as the calculator so the
+// numbers on the page can never drift from the tool.
+const EXAMPLE = calculateCableDerating({
+  ratedCurrent: 10,
+  conductors: 12,
+  insulationRatingC: 105,
+  ambientC: 50,
+});
 
 const tableStyle = { width: '100%', borderCollapse: 'collapse', margin: '1rem 0' };
 const cellStyle = {
@@ -70,6 +80,11 @@ export default function CableDeratingCalculatorPage() {
         <div className="cs-container cs-tool-explainer">
           <h2>How This Is Calculated</h2>
           <p>
+            The derating factor of a cable is the fraction of its rated
+            current that it can carry safely once bundling and ambient
+            temperature are taken into account.
+          </p>
+          <p>
             Two effects reduce the current a cable can carry. Conductors
             bundled together cannot shed heat as well as a single cable, and a
             warm environment leaves less temperature headroom before the
@@ -85,7 +100,7 @@ export default function CableDeratingCalculatorPage() {
             and the factor is not raised above 100% for cooler rooms.
           </p>
 
-          <h2>Bundle Derating Factor Table</h2>
+          <h2>Cable Derating Factor Table: Bundle Size</h2>
           <table style={tableStyle}>
             <thead>
               <tr>
@@ -103,7 +118,7 @@ export default function CableDeratingCalculatorPage() {
             </tbody>
           </table>
 
-          <h2>Temperature Derating Factor Table</h2>
+          <h2>Cable Derating Factor Table: Ambient Temperature</h2>
           <p>Allowed current as a percentage of rated current, by insulation rating and ambient temperature.</p>
           <table style={tableStyle}>
             <thead>
@@ -128,7 +143,37 @@ export default function CableDeratingCalculatorPage() {
             </tbody>
           </table>
 
+          <h2>Worked Example</h2>
+          <p>
+            A cable rated 10 A, with 12 conductors in the bundle, 105 °C
+            insulation and a 50 °C ambient:
+          </p>
+          <ul>
+            <li>Bundle factor for 12 conductors (10-20 band): {EXAMPLE.bundlePercent}%</li>
+            <li>Temperature factor: {EXAMPLE.temperaturePercent}%</li>
+            <li>Combined derating factor: {EXAMPLE.combinedPercent}%</li>
+            <li>Derated current: 10 A × {EXAMPLE.combinedPercent}% = {EXAMPLE.deratedCurrent} A</li>
+          </ul>
+          <p>
+            Use the calculator above to try your own numbers. These are
+            planning estimates, so check your cable datasheet and the
+            applicable standard for your design.
+          </p>
+
           <h2>Frequently Asked Questions</h2>
+          <h3>What is the derating factor of a cable?</h3>
+          <p>
+            It is the percentage of the cable&apos;s rated current you can
+            actually use. A factor of 50% means a 10 A cable should carry
+            about 5 A in those conditions.
+          </p>
+          <h3>What is the difference between cable rating and derating factor?</h3>
+          <p>
+            The rating is the current the cable can carry under standard
+            reference conditions. The derating factor reduces that rating for
+            real conditions, such as many conductors bundled together or a
+            hot environment.
+          </p>
           <h3>What is a cable derating factor?</h3>
           <p>
             It is a percentage reduction applied to a cable&apos;s rated
