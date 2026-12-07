@@ -29,6 +29,17 @@ export async function generateMetadata({ params }) {
   const config = RFI_FIELD_CONFIGS[category];
   if (!config) return { title: 'Request Info' };
 
+  // The custom-requests form lives on /custom-connectors/. This route is only
+  // generated because it is built from the config keys, so keep it out of
+  // search and point to the real page.
+  if (category === 'custom-requests') {
+    return {
+      title: 'Custom Connector Request',
+      robots: { index: false, follow: true },
+      alternates: { canonical: `${SITE_URL}/custom-connectors/` },
+    };
+  }
+
   return {
     title: `${config.label} — Request Info & Pricing`,
     description: config.needs

@@ -39,6 +39,7 @@ export default function Footer() {
               <h5>Resource</h5>
               <Link href="/" prefetch={false}>Home</Link>
               <Link href="/articles/" prefetch={false}>Knowledge Base</Link>
+              <Link href="/custom-connectors/" prefetch={false}>Custom &amp; Hard-to-Find Parts</Link>
               <Link href="/privacy/" prefetch={false}>Privacy Policy</Link>
               <details className="cs-install-hint">
                 <summary>Install on your phone</summary>
