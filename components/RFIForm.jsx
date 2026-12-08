@@ -683,8 +683,8 @@ export default function RFIForm({ category }) {
       <div className="cs-form-success">
         <h3>Request received</h3>
         <p>
-          Thanks — I&apos;ll review your details and follow up with
-          information within 2 business days.
+          {config.successMessage ||
+            "Thanks — I'll review your details and follow up with information within 2 business days."}
         </p>
       </div>
     );
@@ -692,13 +692,15 @@ export default function RFIForm({ category }) {
 
   return (
     <div className="cs-rfi-form-wrap">
-      <div className="cs-section-head">
-        <h2>{config.label}</h2>
-        <p>
-          Share your requirements below and I&apos;ll personally follow up
-          with pricing and availability info — no obligation.
-        </p>
-      </div>
+      {!config.hideHeader && (
+        <div className="cs-section-head">
+          <h2>{config.label}</h2>
+          <p>
+            Share your requirements below and I&apos;ll personally follow up
+            with pricing and availability info — no obligation.
+          </p>
+        </div>
+      )}
 
       <form className="cs-form" onSubmit={handleSubmit}>
         {honeypot}
@@ -834,7 +836,9 @@ export default function RFIForm({ category }) {
           className="cs-btn"
           disabled={status === 'submitting'}
         >
-          {status === 'submitting' ? 'Sending...' : 'Request Info & Pricing'}
+          {status === 'submitting'
+            ? 'Sending...'
+            : config.submitLabel || 'Request Info & Pricing'}
         </button>
       </form>
     </div>
