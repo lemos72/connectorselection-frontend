@@ -1,12 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { STRAPI_URL } from '../lib/strapi';
 
 // Confirmed Strapi "Inquiry" schema: name*, email*, company, phone,
 // message, product_interest, lead_status (enumeration, admin-managed —
 // not set by this form). This form sends name, email, phone, company,
-// and message.
+// message and the chosen topic (stored in product_interest).
 const API_PATH = '/api/inquiries';
 
 const initialFormState = {
@@ -14,6 +15,7 @@ const initialFormState = {
   email: '',
   phone: '',
   company: '',
+  topic: '',
   message: '',
   // Honeypot field: real users never see or reach this (hidden
   // off-screen, unreachable via Tab). Named deliberately meaningless
@@ -21,6 +23,16 @@ const initialFormState = {
   // "company_website" was too autofill-friendly a name in practice.
   cs_verify_field: '',
 };
+
+const TOPICS = [
+  'A technical question',
+  'A part, price or availability',
+  'A custom or hard-to-find part',
+  'Partnership or feedback',
+  'Other',
+];
+// Topics where the request form is the faster route.
+const REQUEST_TOPICS = ['A part, price or availability', 'A custom or hard-to-find part'];
 
 // Fires a GA4 event for the contact form submission. Safe to call even
 // if gtag hasn't loaded (ad blockers, slow network, etc.) — just no-ops.
@@ -64,6 +76,7 @@ export default function ContactForm() {
             email: formData.email,
             phone: formData.phone,
             company: formData.company,
+            product_interest: formData.topic || undefined,
             message: formData.message,
           },
         }),
@@ -87,8 +100,7 @@ export default function ContactForm() {
       <div className="cs-form-success">
         <h3>Message sent</h3>
         <p>
-          Thanks for reaching out — we&apos;ll get back to you as soon as
-          possible.
+          Thanks for reaching out — we&apos;ve received your message.
         </p>
       </div>
     );
@@ -122,7 +134,7 @@ export default function ContactForm() {
       </div>
 
       <div className="cs-form-group">
-        <label htmlFor="name">Name</label>
+        <label htmlFor="name">Name *</label>
         <input
           type="text"
           id="name"
@@ -134,7 +146,7 @@ export default function ContactForm() {
       </div>
 
       <div className="cs-form-group">
-        <label htmlFor="email">Email</label>
+        <label htmlFor="email">Email *</label>
         <input
           type="email"
           id="email"
@@ -168,11 +180,36 @@ export default function ContactForm() {
       </div>
 
       <div className="cs-form-group">
-        <label htmlFor="message">Message</label>
+        <label htmlFor="topic">What is this about? (optional)</label>
+        <select
+          id="topic"
+          name="topic"
+          value={formData.topic}
+          onChange={handleChange}
+        >
+          <option value="">Select a topic</option>
+          {TOPICS.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+        {REQUEST_TOPICS.includes(formData.topic) && (
+          <p style={{ marginTop: '8px', fontSize: '0.95em' }}>
+            For parts, pricing or custom requests, the{' '}
+            <Link href="/custom-connectors/">request form</Link> collects the
+            details a supplier needs. You can also send a message here.
+          </p>
+        )}
+      </div>
+
+      <div className="cs-form-group">
+        <label htmlFor="message">Message *</label>
         <textarea
           id="message"
           name="message"
           rows={6}
+          placeholder="Part numbers, specs, quantities, or the question you have"
           required
           value={formData.message}
           onChange={handleChange}
