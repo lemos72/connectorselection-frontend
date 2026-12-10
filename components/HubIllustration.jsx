@@ -118,6 +118,22 @@ function Auto() {
   );
 }
 
+// Custom requests: flat cable with a dimension line and a modified (dashed) end
+function Custom() {
+  return (
+    <Frame label="Flat cable with a dimension line for a custom length">
+      <rect x="48" y="38" width="46" height="36" rx="3" fill="#fff" />
+      {[58, 68, 78, 88].map((x) => (
+        <line key={x} x1={x} y1="46" x2={x} y2="66" stroke={COPPER} />
+      ))}
+      <path d="M94 48 H236 M94 64 H236" strokeWidth="2.5" />
+      <rect x="236" y="44" width="30" height="24" rx="2" fill="#fff" stroke={COPPER} strokeDasharray="4 4" />
+      <path d="M94 92 H266 M94 86 V98 M266 86 V98" stroke={COPPER} />
+      <path d="M102 88 L94 92 L102 96 M258 88 L266 92 L258 96" stroke={COPPER} />
+    </Frame>
+  );
+}
+
 // Fallback: a generic row of connector pins
 function Generic() {
   return (
@@ -139,6 +155,7 @@ const BY_SLUG = {
   'ocp-server-interconnects': Ocp,
   'automotive-connectors': Auto,
   'ai-data-center-interconnects': Ai,
+  'custom-connector-requests': Custom,
 };
 
 export default function HubIllustration({ slug }) {
