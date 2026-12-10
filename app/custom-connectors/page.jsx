@@ -54,6 +54,14 @@ const STEPS = [
 
 const GUIDES = [
   {
+    href: '/articles/custom-connector-cable-request-checklist/',
+    label: 'What to send with a custom connector or cable request',
+  },
+  {
+    href: '/articles/custom-vs-standard-ffc-fpc-cable-decision-guide/',
+    label: 'Custom vs. standard FFC/FPC cable: how to decide',
+  },
+  {
     href: '/articles/how-to-specify-ffc-fpc-cable-pitch-positions-length-contact-side/',
     label: 'How to specify an FFC/FPC cable',
   },
@@ -72,6 +80,10 @@ const GUIDES = [
   {
     href: '/tools/ffc-fpc-pitch-calculator/',
     label: 'FFC/FPC pitch calculator',
+  },
+  {
+    href: '/hubs/custom-connector-requests/',
+    label: 'All custom and hard-to-find connector guides (topic hub)',
   },
 ];
 

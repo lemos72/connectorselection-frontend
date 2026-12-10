@@ -35,6 +35,15 @@ const RELATED_HUBS = {
   'custom-connector-requests': ['fpc-ffc-connector-selection'],
 };
 
+// Optional call-to-action button in the hero. Only hubs listed here show one.
+const HUB_CTA = {
+  'custom-connector-requests': {
+    label: 'Send a custom request',
+    href: '/custom-connectors/',
+    note: 'Describe the part you need. Details are worked out with suppliers, so a few exchanges may be needed.',
+  },
+};
+
 async function safe(fn, fallback) {
   try {
     return await fn();
@@ -83,6 +92,7 @@ export default async function HubPage({ params }) {
   const featuredArticle = allRelatedArticles[0] || null;
   const remainingArticles = allRelatedArticles.slice(1);
   const toolLinks = hub.related_tool_links || [];
+  const cta = HUB_CTA[slug] || null;
   const otherHubs = (RELATED_HUBS[slug] || []).map((s) => ({
     slug: s,
     name: HUB_NAMES[s],
@@ -146,6 +156,28 @@ export default async function HubPage({ params }) {
           {hub.eyebrow && <span className="cs-eyebrow">{hub.eyebrow}</span>}
           <h1>{hub.title}</h1>
           {hub.intro_paragraph && <p>{hub.intro_paragraph}</p>}
+          {cta && (
+            <div style={{ marginTop: 20 }}>
+              <Link
+                href={cta.href}
+                prefetch={false}
+                style={{
+                  display: 'inline-block',
+                  padding: '12px 22px',
+                  background: 'var(--copper, #b8541c)',
+                  color: '#fff',
+                  fontWeight: 600,
+                  borderRadius: 4,
+                  textDecoration: 'none',
+                }}
+              >
+                {cta.label} →
+              </Link>
+              {cta.note && (
+                <div style={{ marginTop: 8, fontSize: '0.9em', opacity: 0.8 }}>{cta.note}</div>
+              )}
+            </div>
+          )}
           <div
             style={{
               maxWidth: 420,
