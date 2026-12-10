@@ -7,7 +7,7 @@ const SITE_URL = 'https://connectorselection.com';
 export const metadata = {
   title: 'Interconnect Topic Hubs — Curated Guides by Application',
   description:
-    "Curated collections of this site's deepest coverage, organized by application area — FFC/FPC connector selection, OCP server interconnects, PCIe & CEM slot connectors, and AI/GPU data center interconnect.",
+    "Curated collections of this site's deepest coverage, organized by application area — FFC/FPC connector selection, OCP server interconnects, PCIe & CEM slot connectors, AI/GPU data center interconnect, and custom or hard-to-find connector requests.",
   alternates: {
     canonical: `${SITE_URL}/hubs/`,
   },

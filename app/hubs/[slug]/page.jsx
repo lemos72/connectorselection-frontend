@@ -25,12 +25,14 @@ const HUB_NAMES = {
   'pcie-cem-connectors': 'PCIe & CEM Slot Connectors',
   'ai-data-center-interconnects': 'AI / GPU Data Center Interconnect',
   'fpc-ffc-connector-selection': 'FFC/FPC Connector Selection',
+  'custom-connector-requests': 'Custom & Hard-to-Find Connector Requests',
 };
 const RELATED_HUBS = {
   'ocp-server-interconnects': ['pcie-cem-connectors', 'ai-data-center-interconnects'],
   'pcie-cem-connectors': ['ai-data-center-interconnects', 'ocp-server-interconnects'],
   'ai-data-center-interconnects': ['pcie-cem-connectors', 'ocp-server-interconnects'],
-  'fpc-ffc-connector-selection': [],
+  'fpc-ffc-connector-selection': ['custom-connector-requests'],
+  'custom-connector-requests': ['fpc-ffc-connector-selection'],
 };
 
 async function safe(fn, fallback) {
