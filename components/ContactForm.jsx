@@ -195,11 +195,35 @@ export default function ContactForm() {
           ))}
         </select>
         {REQUEST_TOPICS.includes(formData.topic) && (
-          <p style={{ marginTop: '8px', fontSize: '0.95em' }}>
-            For parts, pricing or custom requests, the{' '}
-            <Link href="/custom-connectors/">request form</Link> collects the
-            details a supplier needs. You can also send a message here.
-          </p>
+          <div
+            style={{
+              marginTop: '10px',
+              padding: '12px 14px',
+              border: '1px solid var(--copper)',
+              borderLeft: '4px solid var(--copper)',
+              borderRadius: '4px',
+              background: 'var(--card)',
+              fontSize: '0.95em',
+            }}
+          >
+            <p style={{ margin: '0 0 6px' }}>
+              For parts, pricing or custom requests, our request form collects
+              the details a supplier needs.
+            </p>
+            <Link
+              href="/custom-connectors/"
+              style={{
+                color: 'var(--copper)',
+                fontWeight: 700,
+                textDecoration: 'underline',
+              }}
+            >
+              Open the request form →
+            </Link>
+            <p style={{ margin: '6px 0 0', opacity: 0.8 }}>
+              Or just send a message here.
+            </p>
+          </div>
         )}
       </div>
 
