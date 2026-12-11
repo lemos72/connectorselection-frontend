@@ -75,6 +75,7 @@ export default function LeadMagnetForm({
   }
 
   return (
+    <>
     <div className="cs-newsletter cs-leadmagnet">
       <span className="cs-leadmagnet-eyebrow">Free PDF Download</span>
       <h3>{title}</h3>
@@ -92,7 +93,7 @@ export default function LeadMagnetForm({
         <input
           type="email"
           required
-          placeholder="Enter your email to download"
+          placeholder="Enter your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="cs-newsletter-input"
@@ -101,19 +102,18 @@ export default function LeadMagnetForm({
           {status === "loading" ? "Sending..." : "Download the Guide →"}
         </button>
       </form>
-      <p
-        style={{ marginTop: "8px", fontSize: "0.85em", opacity: 0.8 }}
-      >
-        Enter your email to download the PDF. It also subscribes you to our
-        newsletter; every email includes an unsubscribe link. See our{" "}
-        <a href="/privacy/" style={{ textDecoration: "underline" }}>
-          Privacy Policy
-        </a>
-        .
-      </p>
       {status === "error" && (
         <p className="cs-newsletter-error">Something went wrong — try again.</p>
       )}
     </div>
+    <p style={{ margin: "8px 0 0", fontSize: "0.85em", opacity: 0.8 }}>
+      Enter your email to download the PDF. It also subscribes you to our
+      newsletter; every email includes an unsubscribe link. See our{" "}
+      <a href="/privacy/" style={{ textDecoration: "underline" }}>
+        Privacy Policy
+      </a>
+      .
+    </p>
+    </>
   );
 }
