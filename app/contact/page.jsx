@@ -29,8 +29,13 @@ export default function ContactPage() {
           <p className="cs-contact-lede">
             Questions about connector selection, technical specifications,
             partnership inquiries, or feedback on our content — reach out
-            however&apos;s easiest for you. Our team typically responds
-            within one business day.
+            however&apos;s easiest for you.
+          </p>
+          <p className="cs-contact-lede">
+            Looking for a part, a price, or a custom or hard-to-find part?{' '}
+            <Link href="/custom-connectors/">Send a request</Link>. Want a
+            technical question answered?{' '}
+            <Link href="/ask-the-engineer/">Ask the Engineer</Link>.
           </p>
         </div>
       </section>
@@ -91,8 +96,7 @@ export default function ContactPage() {
           <div className="cs-contact-form-wrap">
             <h2>Send Us a Message</h2>
             <p className="cs-contact-form-intro">
-              Fill out the form below and we&apos;ll get back to you as
-              soon as possible.
+              Fill out the form below. Fields marked * are required.
             </p>
             <ContactForm />
           </div>

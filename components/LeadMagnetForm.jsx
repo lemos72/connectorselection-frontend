@@ -5,7 +5,7 @@ export default function LeadMagnetForm({
   pdfUrl = "https://connectorselection.com/downloads/fpc-ffc-connector-selection-guide.pdf",
   source = "fpc_ffc_guide",
   title = "Get the FPC & FFC Connector Selection Guide",
-  description = "A free 8-page PDF covering pitch selection, ZIF vs. Non-ZIF, and flex circuit design rules — straight to your inbox.",
+  description = "A free 8-page PDF covering pitch selection, ZIF vs. Non-ZIF, and flex circuit design rules.",
 }) {
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
@@ -75,6 +75,7 @@ export default function LeadMagnetForm({
   }
 
   return (
+    <>
     <div className="cs-newsletter cs-leadmagnet">
       <span className="cs-leadmagnet-eyebrow">Free PDF Download</span>
       <h3>{title}</h3>
@@ -92,7 +93,7 @@ export default function LeadMagnetForm({
         <input
           type="email"
           required
-          placeholder="you@company.com"
+          placeholder="Enter your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="cs-newsletter-input"
@@ -105,5 +106,14 @@ export default function LeadMagnetForm({
         <p className="cs-newsletter-error">Something went wrong — try again.</p>
       )}
     </div>
+    <p style={{ margin: "8px 0 0", fontSize: "0.85em", opacity: 0.8 }}>
+      Enter your email to download the PDF. It also subscribes you to our
+      newsletter; every email includes an unsubscribe link. See our{" "}
+      <a href="/privacy/" style={{ textDecoration: "underline" }}>
+        Privacy Policy
+      </a>
+      .
+    </p>
+    </>
   );
 }
