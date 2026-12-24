@@ -403,8 +403,7 @@ export default function RFIForm({ category }) {
         <div className="cs-form-success">
           <h3>Request received</h3>
           <p>
-            Thanks. We&apos;ll review your specs and reply by email with
-            product and pricing information.
+            Thanks. We&apos;ll review your specs and follow up by email.
           </p>
         </div>
       );
@@ -684,7 +683,7 @@ export default function RFIForm({ category }) {
         <h3>Request received</h3>
         <p>
           {config.successMessage ||
-            "Thanks — I'll review your details and follow up with information within 2 business days."}
+            "Thanks — I'll review your details and follow up by email."}
         </p>
       </div>
     );
@@ -696,8 +695,8 @@ export default function RFIForm({ category }) {
         <div className="cs-section-head">
           <h2>{config.label}</h2>
           <p>
-            Share your requirements below and I&apos;ll personally follow up
-            with pricing and availability info — no obligation.
+            Share your requirements below and I&apos;ll personally review them
+            and follow up by email — no obligation.
           </p>
         </div>
       )}
