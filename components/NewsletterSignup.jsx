@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { STRAPI_URL } from '../lib/strapi';
+import { isPlausibleEmail, EMAIL_CHECK_MESSAGE } from '../lib/emailCheck';
 
 const API_PATH = '/api/newsletter-subscribers';
 
@@ -14,7 +15,7 @@ const initialFormState = {
 
 export default function NewsletterSignup({ source = 'unknown' }) {
   const [formData, setFormData] = useState(initialFormState);
-  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [status, setStatus] = useState('idle'); // idle | submitting | invalid | success | error
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -31,6 +32,11 @@ export default function NewsletterSignup({ source = 'unknown' }) {
       return;
     }
 
+    if (!isPlausibleEmail(formData.email)) {
+      setStatus('invalid');
+      return;
+    }
+
     setStatus('submitting');
 
     try {
@@ -39,7 +45,7 @@ export default function NewsletterSignup({ source = 'unknown' }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           data: {
-            email: formData.email,
+            email: formData.email.trim(),
             subscribed_at: new Date().toISOString(),
             source,
             synced_to_brevo: false,
@@ -133,6 +139,10 @@ export default function NewsletterSignup({ source = 'unknown' }) {
           {status === 'submitting' ? 'Subscribing...' : 'Subscribe'}
         </button>
       </form>
+
+      {status === 'invalid' && (
+        <div className="cs-form-error">{EMAIL_CHECK_MESSAGE}</div>
+      )}
 
       {status === 'error' && (
         <div className="cs-form-error">

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { isPlausibleEmail, EMAIL_CHECK_MESSAGE } from "../lib/emailCheck";
 
 export default function LeadMagnetForm({
   pdfUrl = "https://connectorselection.com/downloads/fpc-ffc-connector-selection-guide.pdf",
@@ -9,11 +10,15 @@ export default function LeadMagnetForm({
 }) {
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [status, setStatus] = useState("idle"); // idle | loading | invalid | success | error
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (honeypot) return; // silently drop bots
+    if (!isPlausibleEmail(email)) {
+      setStatus("invalid");
+      return;
+    }
     setStatus("loading");
 
     try {
@@ -24,7 +29,7 @@ export default function LeadMagnetForm({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             data: {
-              email,
+              email: email.trim(),
               source,
               subscribed_at: new Date().toISOString(),
             },
@@ -39,8 +44,9 @@ export default function LeadMagnetForm({
       }
 
       if (typeof window !== "undefined" && window.gtag) {
-        window.gtag("event", "generate_lead", {
-          lead_type: "lead_magnet",
+        // Own event name so PDF downloads are not mixed with request-form leads
+        // (the request forms send generate_lead).
+        window.gtag("event", "lead_magnet_download", {
           lead_source: source,
         });
       }
@@ -102,6 +108,9 @@ export default function LeadMagnetForm({
           {status === "loading" ? "Sending..." : "Download the Guide →"}
         </button>
       </form>
+      {status === "invalid" && (
+        <p className="cs-newsletter-error">{EMAIL_CHECK_MESSAGE}</p>
+      )}
       {status === "error" && (
         <p className="cs-newsletter-error">Something went wrong — try again.</p>
       )}
