@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getCategories } from '../../lib/strapi';
 import { blocksToPlainText } from '../../components/BlocksRenderer';
+import { SITE_URL, itemListJsonLd } from '../../lib/schema';
 
 export const metadata = {
   title: 'Connector Categories: Guides by Type and Application',
@@ -19,9 +20,22 @@ async function safe(fn, fallback) {
 
 export default async function CategoriesPage() {
   const categories = await safe(getCategories, []);
+  const listLd = itemListJsonLd(
+    'Connector categories',
+    categories.map((c) => ({
+      name: c.Name || c.name,
+      url: `${SITE_URL}/categories/${c.slug}/`,
+    }))
+  );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }}
+      />
+
       <section className="cs-band">
         <div className="cs-container">
           <span className="cs-eyebrow">Index</span>

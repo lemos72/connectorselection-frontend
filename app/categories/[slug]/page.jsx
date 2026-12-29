@@ -10,6 +10,7 @@ import ArticleCard from '../../../components/ArticleCard';
 import LeadMagnetForm from '../../../components/LeadMagnetForm';
 import { RFI_FIELD_CONFIGS } from '../../../lib/rfiFieldConfigs';
 import { LEAD_MAGNET_CONFIGS } from '../../../lib/leadMagnetConfigs';
+import { itemListJsonLd } from '../../../lib/schema';
 
 // Keep in sync with the same constant in the article page template.
 // NOTE: as of Aug 2026, www.connectorselection.com does not resolve —
@@ -93,6 +94,14 @@ export default async function CategoryPage({ params }) {
     ],
   };
 
+  const listLd = itemListJsonLd(
+    `${categoryName} articles`,
+    articles.map((a) => ({
+      name: a.title,
+      url: `${SITE_URL}/articles/${a.slug}/`,
+    }))
+  );
+
   return (
     <>
       <script
@@ -100,6 +109,13 @@ export default async function CategoryPage({ params }) {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }}
+      />
+
+
 
       <section className="cs-band">
         <div className="cs-container">

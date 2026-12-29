@@ -1,5 +1,6 @@
 import { getArticles } from '../../lib/strapi';
 import ArticleCard from '../../components/ArticleCard';
+import { SITE_URL, itemListJsonLd } from '../../lib/schema';
 
 export const metadata = {
   title: "Connector Engineering Articles: Selection Guides, Signal Integrity & Automotive",
@@ -17,9 +18,22 @@ async function safe(fn, fallback) {
 
 export default async function ArticlesPage() {
   const articles = await safe(getArticles, []);
+  const listLd = itemListJsonLd(
+    'Connector engineering articles',
+    articles.slice(0, 100).map((a) => ({
+      name: a.title,
+      url: `${SITE_URL}/articles/${a.slug}/`,
+    }))
+  );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }}
+      />
+
       <section className="cs-band">
         <div className="cs-container">
           <span className="cs-eyebrow">Knowledge Base</span>

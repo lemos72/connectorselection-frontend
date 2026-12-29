@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getProductIntroductions, imageFrom } from '../../lib/strapi';
+import { SITE_URL, itemListJsonLd } from '../../lib/schema';
 
 export const metadata = {
   title: "Connector Products: FPC/FFC, FAKRA, CXL & High-Speed Guides",
@@ -17,9 +18,22 @@ async function safe(fn, fallback) {
 
 export default async function ProductsPage() {
   const products = await safe(getProductIntroductions, []);
+  const listLd = itemListJsonLd(
+    'Connector product introductions',
+    products.map((p) => ({
+      name: p.product_name,
+      url: `${SITE_URL}/products/${p.slug}/`,
+    }))
+  );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }}
+      />
+
       <section className="cs-band">
         <div className="cs-container">
           <span className="cs-eyebrow">Catalog</span>

@@ -1,5 +1,6 @@
 import { getBlogPosts } from '../../lib/strapi';
 import ArticleCard from '../../components/ArticleCard';
+import { SITE_URL, itemListJsonLd } from '../../lib/schema';
 
 export const metadata = {
   title: 'Blog',
@@ -17,9 +18,19 @@ async function safe(fn, fallback) {
 
 export default async function BlogPage() {
   const posts = await safe(getBlogPosts, []);
+  const listLd = itemListJsonLd(
+    'Connector Selection blog',
+    posts.map((p) => ({ name: p.title, url: `${SITE_URL}/blog/${p.slug}/` }))
+  );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }}
+      />
+
       <section className="cs-band">
         <div className="cs-container">
           <span className="cs-eyebrow">Journal</span>
