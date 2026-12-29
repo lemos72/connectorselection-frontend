@@ -9,6 +9,7 @@ import BlocksRenderer, {
   blocksToPlainText,
 } from '../../../components/BlocksRenderer';
 import NewsletterSignup from '../../../components/NewsletterSignup';
+import { SITE_URL, breadcrumbJsonLd, articleJsonLd } from '../../../lib/schema';
 
 const HUB_CALLOUTS = {
   'cxl-connectors-explained-for-ai-systems': {
@@ -51,8 +52,34 @@ export default async function ProductPage({ params }) {
   const category = p.category;
   const hubCallout = HUB_CALLOUTS[p.slug];
 
+  // Structured data (schema.org): breadcrumb trail and Article markup.
+  const url = `${SITE_URL}/products/${p.slug}/`;
+  const breadcrumbLd = breadcrumbJsonLd([
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Products', url: `${SITE_URL}/products/` },
+    { name: p.product_name, url },
+  ]);
+  const articleLd = articleJsonLd({
+    headline: p.product_name,
+    url,
+    image: cover?.url,
+    authorName: p.author?.name,
+    published: p.published_date || p.publishedAt || p.createdAt,
+    modified: p.updatedAt || p.published_date || p.publishedAt,
+  });
+
   return (
     <article className="cs-article">
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
       <div className="cs-container">
         <div className="cs-article-header">
           <nav className="cs-breadcrumb" aria-label="Breadcrumb">

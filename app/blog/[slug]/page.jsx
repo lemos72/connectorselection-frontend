@@ -9,6 +9,7 @@ import BlocksRenderer, {
   blocksToPlainText,
 } from '../../../components/BlocksRenderer';
 import NewsletterSignup from '../../../components/NewsletterSignup';
+import { SITE_URL, breadcrumbJsonLd, articleJsonLd } from '../../../lib/schema';
 
 const HUB_CALLOUTS = {
   'ai-server-architecture-explained-where-connectors-are-used': {
@@ -67,8 +68,34 @@ export default async function BlogPostPage({ params }) {
   const date = fmtDate(post.published_date || post.publishedAt);
   const hubCallout = HUB_CALLOUTS[post.slug];
 
+  // Structured data (schema.org): breadcrumb trail and Article markup.
+  const url = `${SITE_URL}/blog/${post.slug}/`;
+  const breadcrumbLd = breadcrumbJsonLd([
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Blog', url: `${SITE_URL}/blog/` },
+    { name: post.title, url },
+  ]);
+  const articleLd = articleJsonLd({
+    headline: post.title,
+    url,
+    image: cover?.url,
+    authorName: author?.name,
+    published: post.published_date || post.publishedAt,
+    modified: post.updatedAt || post.published_date,
+  });
+
   return (
     <article className="cs-article">
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
       <div className="cs-container">
         <div className="cs-article-header">
           <nav className="cs-breadcrumb" aria-label="Breadcrumb">

@@ -53,6 +53,7 @@ export default function RootLayout({ children }) {
         {/* Site name for Google results */}
         <meta property="og:site_name" content="Connector Selection" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Connector Selection', alternateName: 'connectorselection.com', url: 'https://connectorselection.com/' }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Connector Selection', url: 'https://connectorselection.com/', logo: 'https://connectorselection.com/logo.png' }) }} />
 
         {/* Google Analytics 4 */}
         <Script
