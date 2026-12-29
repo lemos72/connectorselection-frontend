@@ -43,8 +43,8 @@ export async function generateMetadata({ params }) {
   return {
     title: `${config.label} — Request Info & Pricing`,
     description: config.needs
-      ? `Tell us your ${config.shortLabel} requirements and we'll reply with product and pricing information — no obligation.`
-      : `Submit your ${config.shortLabel} requirements and get a personal follow-up with pricing and availability — no obligation.`,
+      ? `Tell us your ${config.shortLabel} requirements and an engineer will review them and follow up by email — no obligation.`
+      : `Submit your ${config.shortLabel} requirements and get a personal follow-up by email — no obligation.`,
     alternates: {
       canonical: `${SITE_URL}/request-info/${category}/`,
     },
@@ -235,12 +235,12 @@ export default async function RequestInfoPage({ params }) {
                   connector resource written by engineers.
                 </p>
                 <p style={{ margin: '0 0 10px' }}>
-                  <strong>What you get:</strong> pricing, availability and
-                  suitable alternatives for your {config.shortLabel} requirement.
+                  <strong>What you get:</strong> a personal follow-up on suitable
+                  options for your {config.shortLabel} requirement.
                 </p>
                 <p style={{ margin: '0 0 10px' }}>
                   <strong>What happens next:</strong> an engineer reviews your
-                  request and replies within 2 business days. No obligation.
+                  request and follows up by email. No obligation.
                 </p>
                 <p style={{ margin: 0 }}>
                   <strong>To get a faster answer,</strong> include the pitch,
