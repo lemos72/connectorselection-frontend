@@ -59,7 +59,7 @@ export default function EdsffFormFactorFinderPage() {
             pdfUrl="https://connectorselection.com/downloads/ai-server-connector-standards-map-2026.pdf"
             source="standards_map_edsff_tool"
             title="Get the 2026 AI Server Connector Standards Map"
-            description="A free 2-page PDF: which standard covers which connector, where each one stands, and the questions to ask every supplier."
+            description="Free 2-page PDF: standards, status and supplier questions."
           />
         </div>
       </section>

@@ -455,11 +455,6 @@ export default function StandardsTrackerPage() {
             The current version and status of the standards behind data center connectors, each
             with a link to the official source. Last checked {CHECKED}.
           </p>
-          <p style={{ marginTop: 16 }}>
-            <a href="#standards-map" className="cs-btn">
-              Get the free 2-page Standards Map (PDF)
-            </a>
-          </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 20 }}>
             {[
               { n: total, l: 'standards tracked' },
@@ -490,7 +485,7 @@ export default function StandardsTrackerPage() {
             pdfUrl="https://connectorselection.com/downloads/ai-server-connector-standards-map-2026.pdf"
             source="standards_map_tracker"
             title="Get the 2026 AI Server Connector Standards Map"
-            description="A free 2-page PDF: which standard covers which connector, where each one stands, and the questions to ask every supplier."
+            description="Free 2-page PDF: standards, status and supplier questions."
           />
         </div>
       </section>
