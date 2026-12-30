@@ -454,6 +454,11 @@ export default function StandardsTrackerPage() {
             The current version and status of the standards behind data center connectors, each
             with a link to the official source. Last checked {CHECKED}.
           </p>
+          <p>
+            <a href="/downloads/ai-server-connector-standards-map-2026.pdf" target="_blank" rel="noopener">
+              Download the 2-page Standards Map (PDF)
+            </a>
+          </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 20 }}>
             {[
               { n: total, l: 'standards tracked' },

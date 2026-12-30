@@ -107,6 +107,11 @@ const TOOLS = [
     name: 'FFC/FPC Design Review Checklist (PDF)',
     description: 'A free 3-page checklist for reviewing an FFC or FPC interface before release: cable match, routing, signal integrity, assembly and sourcing.',
   },
+  {
+    href: '/tools/edsff-form-factor-finder/',
+    name: 'EDSFF Form Factor Finder',
+    description: 'Find the E1.S, E1.L, E3.S, E3.L and E2 form factors that fit your system height, thickness and length limits.',
+  },
 ];
 
 export default function ToolsIndexPage() {

@@ -181,6 +181,16 @@ const TOOL_CALLOUTS = {
     label: 'Try the Liquid Cooling Flow Rate Calculator',
     description: 'Enter your heat load and coolant temperature rise to see the flow in L/min and gpm for water or propylene glycol.',
   },
+  'hybrid-orthogonal-edsff-connectors-sff-ta-1044-1045-cable-plug': {
+    href: '/tools/edsff-form-factor-finder/',
+    label: 'Try the EDSFF Form Factor Finder',
+    description: 'Find the E1.S, E1.L, E3.S, E3.L and E2 form factors that fit your system height, thickness and length limits.',
+  },
+  'liquid-cooled-e3s-ssd-cold-plate-sff-ta-1008-what-changes-connector': {
+    href: '/tools/edsff-form-factor-finder/',
+    label: 'Try the EDSFF Form Factor Finder',
+    description: 'Find the E1.S, E1.L, E3.S, E3.L and E2 form factors that fit your system height, thickness and length limits.',
+  },
 };
 
 // Anchor articles that should cross-link up to their topical hub page.
