@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import NewsletterSignup from '../../../components/NewsletterSignup';
 import EdsffFormFactorFinder from '../../../components/EdsffFormFactorFinder';
+import LeadMagnetForm from '../../../components/LeadMagnetForm';
 
 // Using the bare domain (www.connectorselection.com does not resolve).
 const SITE_URL = 'https://connectorselection.com';
@@ -49,6 +50,17 @@ export default function EdsffFormFactorFinderPage() {
       <section className="cs-section">
         <div className="cs-container">
           <EdsffFormFactorFinder />
+        </div>
+      </section>
+
+      <section className="cs-section">
+        <div className="cs-container">
+          <LeadMagnetForm
+            pdfUrl="https://connectorselection.com/downloads/ai-server-connector-standards-map-2026.pdf"
+            source="standards_map_edsff_tool"
+            title="Get the 2026 AI Server Connector Standards Map"
+            description="A free 2-page PDF: which standard covers which connector, where each one stands, and the questions to ask every supplier."
+          />
         </div>
       </section>
 

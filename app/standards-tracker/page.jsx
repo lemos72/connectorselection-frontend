@@ -1,3 +1,4 @@
+import LeadMagnetForm from '../../components/LeadMagnetForm';
 import Link from 'next/link';
 import NewsletterSignup from '../../components/NewsletterSignup';
 
@@ -454,9 +455,9 @@ export default function StandardsTrackerPage() {
             The current version and status of the standards behind data center connectors, each
             with a link to the official source. Last checked {CHECKED}.
           </p>
-          <p>
-            <a href="/downloads/ai-server-connector-standards-map-2026.pdf" target="_blank" rel="noopener">
-              Download the 2-page Standards Map (PDF)
+          <p style={{ marginTop: 16 }}>
+            <a href="#standards-map" className="cs-btn">
+              Get the free 2-page Standards Map (PDF)
             </a>
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 20 }}>
@@ -480,6 +481,17 @@ export default function StandardsTrackerPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="cs-section" id="standards-map">
+        <div className="cs-container">
+          <LeadMagnetForm
+            pdfUrl="https://connectorselection.com/downloads/ai-server-connector-standards-map-2026.pdf"
+            source="standards_map_tracker"
+            title="Get the 2026 AI Server Connector Standards Map"
+            description="A free 2-page PDF: which standard covers which connector, where each one stands, and the questions to ask every supplier."
+          />
         </div>
       </section>
 
