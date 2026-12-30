@@ -2,12 +2,12 @@ import Link from 'next/link';
 import NewsletterSignup from '../../components/NewsletterSignup';
 
 const SITE_URL = 'https://connectorselection.com';
-const CHECKED = 'November 2026';
+const CHECKED = 'December 2026';
 
 export const metadata = {
   title: 'Connector Standards Tracker: PCIe, OCP, SFF, USFP',
   description:
-    'Current version and status of PCIe 7.0 and 8.0, OCP NIC 3.0, DC-MHS, Open Rack V3, SFF-TA-1002, EDSFF and USFP, each with a link to the official source.',
+    'Current version and status of PCIe 7.0 and 8.0, OCP NIC 3.0, DC-MHS, Open Rack V3, SFF-TA-1002, EDSFF, SFF cable connectors and USFP, each with a link to the official source.',
   alternates: {
     canonical: `${SITE_URL}/standards-tracker/`,
   },
@@ -48,7 +48,7 @@ const SECTIONS = [
         name: 'SFF-TA-1002',
         status: 'Published 1.6a; draft 1.6.2 in progress',
         date: 'May 16, 2025',
-        note: 'Multi-lane high-speed connector. EDSFF devices rely on it for connector mechanicals.',
+        note: 'Multi-lane high-speed connector. EDSFF devices rely on it for connector mechanicals. A proposal presented Jan 23, 2026 would reopen it as Rev 1.6 to add PCIe 7.0 electricals.',
         source: { label: 'SNIA SFF specifications', href: 'https://www.snia.org/technology-communities/sff/specifications' },
         internal: { label: 'SFF-TA-1002 Type 1 vs Type 2', href: '/articles/sff-ta-1002-card-edge-connector-type-1-vs-type-2-sizes/' },
       },
@@ -81,6 +81,86 @@ const SECTIONS = [
         note: 'Internal unshielded high-speed connector system.',
         source: { label: 'SNIA SFF specifications', href: 'https://www.snia.org/technology-communities/sff/specifications' },
       },
+      {
+        name: 'SFF-TA-1032',
+        status: 'Published 1.0',
+        date: 'Mar 3, 2025',
+        note: 'Multi-lane external high-speed cable connector system.',
+        source: { label: 'SNIA SFF specifications', href: 'https://www.snia.org/technology-communities/sff/specifications' },
+        internal: { label: 'PCIe cabling at Gen 5 to Gen 7', href: '/articles/pcie-cabling-gen5-gen6-gen7-copprlink-sff-ta-1016-1032-1040/' },
+      },
+      {
+        name: 'SFF-TA-1036',
+        status: 'Published 1.0',
+        date: 'Nov 4, 2025',
+        note: 'Cable-optimized boot peripheral connector for OCP M-PIC. 48 contacts, shielded.',
+        source: { label: 'SNIA SFF-TA-1036', href: 'https://members.snia.org/document/dl/57369' },
+        internal: { label: 'SFF-TA-1036 explained', href: '/articles/sff-ta-1036-cable-optimized-boot-peripheral-connector-ocp-m-pic-dc-mhs/' },
+      },
+      {
+        name: 'SFF-TA-1038',
+        status: 'Published 1.0',
+        date: 'Jun 7, 2026',
+        note: 'Low-profile high-density flexible cable connector.',
+        source: { label: 'SNIA SFF-TA-1038', href: 'https://members.snia.org/document/dl/58613' },
+        internal: { label: 'Newer internal cable specs', href: '/articles/sff-ta-1038-1048-1039-low-profile-flexible-compression-mount-pcie-cable-specs/' },
+      },
+      {
+        name: 'SFF-TA-1039',
+        status: 'In development; Draft 0.0.5 in the SNIA table',
+        date: 'SNIA table checked Dec 2026',
+        note: "PCIe active module and cable supplemental specification. SNIA's front page lists R1.0, so check SNIA for the current status.",
+        source: { label: 'SNIA SFF-TA-1039 draft', href: 'https://members.snia.org/document/dl/55857' },
+        internal: { label: 'Newer internal cable specs', href: '/articles/sff-ta-1038-1048-1039-low-profile-flexible-compression-mount-pcie-cable-specs/' },
+      },
+      {
+        name: 'SFF-TA-1040',
+        status: 'Published 1.0',
+        date: 'Nov 4, 2025',
+        note: 'Internal low-profile high-speed cable interconnect.',
+        source: { label: 'SNIA SFF-TA-1040', href: 'https://members.snia.org/document/dl/57370' },
+        internal: { label: 'PCIe cabling at Gen 5 to Gen 7', href: '/articles/pcie-cabling-gen5-gen6-gen7-copprlink-sff-ta-1016-1032-1040/' },
+      },
+      {
+        name: 'SFF-TA-1041',
+        status: 'Published 1.0',
+        date: 'Apr 7, 2026',
+        note: 'Low-profile PCIe Gen 7 connector system.',
+        source: { label: 'SNIA SFF-TA-1041', href: 'https://members.snia.org/document/dl/58260' },
+        internal: { label: 'PCIe Gen7 connector design', href: '/articles/pcie-gen7-connector-design-what-changes-at-128-gt-s/' },
+      },
+      {
+        name: 'SFF-TA-1043',
+        status: 'In development; Draft 0.0.1',
+        date: 'Feb 13, 2026',
+        note: 'COM parameters for 400G AI copper interconnects. Early draft.',
+        source: { label: 'SNIA SFF-TA-1043 draft', href: 'https://members.snia.org/document/dl/57992' },
+        internal: { label: '400G-per-lane copper', href: '/articles/448g-per-lane-copper-interconnects-sff-ta-1043-oif-cei-448g-connectors/' },
+      },
+      {
+        name: 'SFF-TA-1044',
+        status: 'Published 1.0',
+        date: 'Mar 27, 2026',
+        note: 'Hybrid orthogonal EDSFF connector system.',
+        source: { label: 'SNIA SFF-TA-1044', href: 'https://members.snia.org/document/dl/58212' },
+        internal: { label: 'Hybrid orthogonal EDSFF connectors', href: '/articles/hybrid-orthogonal-edsff-connectors-sff-ta-1044-1045-cable-plug/' },
+      },
+      {
+        name: 'SFF-TA-1045',
+        status: 'Published 1.0',
+        date: 'Mar 13, 2026',
+        note: 'Pin and signal definition for the hybrid orthogonal EDSFF connector.',
+        source: { label: 'SNIA SFF specifications', href: 'https://www.snia.org/technology-communities/sff/specifications' },
+        internal: { label: 'Hybrid orthogonal EDSFF connectors', href: '/articles/hybrid-orthogonal-edsff-connectors-sff-ta-1044-1045-cable-plug/' },
+      },
+      {
+        name: 'SFF-TA-1048',
+        status: 'In development; Draft 0.0.2 in the SNIA table',
+        date: 'SNIA table checked Dec 2026',
+        note: "Compression mount high-speed cable interconnect. SNIA's front page lists R1.0a, so check SNIA for the current status.",
+        source: { label: 'SNIA SFF-TA-1048 draft', href: 'https://members.snia.org/document/dl/58615' },
+        internal: { label: 'Newer internal cable specs', href: '/articles/sff-ta-1038-1048-1039-low-profile-flexible-compression-mount-pcie-cable-specs/' },
+      },
     ],
   },
   {
@@ -104,6 +184,14 @@ const SECTIONS = [
         source: { label: 'OCP OAI project', href: 'https://www.opencompute.org/wiki/Server/OAI' },
         internal: { label: 'OAM connectors explained', href: '/articles/ocp-oam-connectors-accelerator-module-interconnect-design/' },
       },
+      {
+        name: 'OCP NIC Gen 7 and SFF-TA-1037 (4C+ EP)',
+        status: 'In development (proposal)',
+        date: 'Community update, Nov 2026',
+        note: 'Proposed higher-power connector for NICs, up to 200 W. Open items remain, including Gen 7 support.',
+        source: { label: 'OCP NIC sub-group wiki', href: 'https://www.opencompute.org/wiki/Server/NIC' },
+        internal: { label: 'OCP NIC Gen 7 power', href: '/articles/ocp-nic-gen-7-power-sff-ta-1037-4c-ep-sff-ta-1002-rev-1-6/' },
+      },
     ],
   },
   {
@@ -112,7 +200,7 @@ const SECTIONS = [
     intro: 'Latest version of each base specification as listed by OCP. RC means release candidate.',
     rows: [
       { name: 'M-XIO (extensible I/O)', status: '1.04 RC1', date: 'Feb 28, 2024', note: 'Cabled PCIe and CXL connectivity to peripherals.', internal: { label: 'DC-MHS and M-XIO explained', href: '/articles/dc-mhs-m-xio-connectors-cabled-pcie-ocp-servers/' } },
-      { name: 'M-PIC (platform infrastructure connectivity)', status: '1.11', date: 'Mar 25, 2025', note: 'Platform infrastructure connectivity.' },
+      { name: 'M-PIC (platform infrastructure connectivity)', status: '1.11', date: 'Mar 25, 2025', note: 'Platform infrastructure connectivity.', internal: { label: 'SFF-TA-1036 explained', href: '/articles/sff-ta-1036-cable-optimized-boot-peripheral-connector-ocp-m-pic-dc-mhs/' } },
       { name: 'M-FLW (full width)', status: '1.2 RC3', date: 'Oct 10, 2024', note: 'Full-width host processor module form factor.' },
       { name: 'M-DNO (density optimized)', status: '1.1 RC2', date: 'Mar 21, 2024', note: 'Partial-width host processor modules.' },
       { name: 'M-SDNO', status: '1.1 RC2', date: 'May 30, 2025', note: 'M-DNO style host processor modules for 19-inch and 21-inch racks.' },
