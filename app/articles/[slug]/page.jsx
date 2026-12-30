@@ -356,7 +356,23 @@ export default async function ArticlePage({ params }) {
   // integrity) gets the callout automatically, since relevance here is
   // just "is this article in an RFI category," not a per-article judgment
   // call. Covers new articles in those categories with no code change.
-  const rfiConfig = category?.slug ? RFI_FIELD_CONFIGS[category.slug] : null;
+  // The control pages (FROZEN_RELATED, defined just below) stay unchanged until the
+  // comparison is finished, so they do not get the AI server request callout.
+  const FROZEN_RELATED = [
+    'pcie-add-in-card-bracket-form-factor-guide',
+    'pcie-power-delivery-slot-power-limits-connectors',
+    'usfp-ultra-dense-small-form-factor-pluggable-explained',
+    'crps-ocp-common-redundant-power-supply-connector-standard',
+    'what-is-a-cem-slot-pcie-card-electromechanical-connector-explained',
+    'uqd-uqdb-quick-disconnects-ocp-v2-liquid-cooled-ai-racks',
+    'meta-icepack-icecube-liquid-cooled-102t-network-rack',
+  ];
+  const FROZEN_RELATED_CUTOFF = '2026-11-17';
+  const rfiConfig =
+    category?.slug &&
+    !(category.slug === 'ai-server-data-center-connectors' && FROZEN_RELATED.includes(article.slug))
+      ? RFI_FIELD_CONFIGS[category.slug]
+      : null;
 
   // Which gated PDF guide (if any) this article is source material for —
   // checked against every entry's articleSlugs list in
@@ -380,16 +396,7 @@ export default async function ArticlePage({ params }) {
   // experiment: their grid ignores articles published on or after
   // FROZEN_RELATED_CUTOFF, so new articles do not add links to them.
   // Remove the slug (or the whole block) once the comparison is finished.
-  const FROZEN_RELATED = [
-    'pcie-add-in-card-bracket-form-factor-guide',
-    'pcie-power-delivery-slot-power-limits-connectors',
-    'usfp-ultra-dense-small-form-factor-pluggable-explained',
-    'crps-ocp-common-redundant-power-supply-connector-standard',
-    'what-is-a-cem-slot-pcie-card-electromechanical-connector-explained',
-    'uqd-uqdb-quick-disconnects-ocp-v2-liquid-cooled-ai-racks',
-    'meta-icepack-icecube-liquid-cooled-102t-network-rack',
-  ];
-  const FROZEN_RELATED_CUTOFF = '2026-11-17';
+
   const isFrozen = FROZEN_RELATED.includes(article.slug);
   const allowRelated = (a) =>
     !isFrozen || !a.published_date || String(a.published_date).slice(0, 10) < FROZEN_RELATED_CUTOFF;

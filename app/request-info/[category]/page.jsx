@@ -118,6 +118,12 @@ export default async function RequestInfoPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
+      {guided && config.needs.length === 5 && (
+        // Five need cards fit one row on wide screens; phones and tablets keep the
+        // normal 2-column and 1-column layouts from globals.css.
+        <style>{`@media (min-width: 1001px) { .cs-rfi-needs { grid-template-columns: repeat(5, 1fr); } }`}</style>
+      )}
+
       <section className="cs-band">
         <div className="cs-container">
           <nav className="cs-breadcrumb" aria-label="Breadcrumb">
@@ -169,52 +175,68 @@ export default async function RequestInfoPage({ params }) {
 
               {leadStrip}
 
-              <section className="cs-rfi-learn" aria-labelledby="rfi-learn-title">
-                <h2 id="rfi-learn-title">Not sure which part you need?</h2>
-                <p>Quick pictures to help you fill in the specs.</p>
-                <div className="cs-rfi-diagrams">
-                  <figure className="cs-rfi-diagram-card">
-                    <PitchDiagram />
-                    <figcaption>
-                      <strong>Pitch</strong>
-                      <span>
-                        The distance between conductors. It must match your
-                        connector.
-                      </span>
-                    </figcaption>
-                  </figure>
-                  <figure className="cs-rfi-diagram-card">
-                    <ZifDiagram />
-                    <figcaption>
-                      <strong>ZIF or non-ZIF</strong>
-                      <span>
-                        ZIF opens with a lever. Non-ZIF grips the cable
-                        directly.
-                      </span>
-                    </figcaption>
-                  </figure>
-                  <figure className="cs-rfi-diagram-card">
-                    <CableDiagram />
-                    <figcaption>
-                      <strong>Cable ends</strong>
-                      <span>
-                        Tell us the positions, length and contact side.
-                      </span>
-                    </figcaption>
-                  </figure>
-                </div>
-                <div className="cs-rfi-learn-links">
-                  <Link href="/tools/ffc-fpc-pitch-calculator/">
-                    FFC/FPC pitch calculator
-                  </Link>
-                  <Link href="/tools/ffc-fpc-design-review-checklist/">
-                    Design review checklist
-                  </Link>
-                  <Link href={`/categories/${category}/`}>
-                    All FPC/FFC guides
-                  </Link>
-                </div>
-              </section>
+              {config.learn === 'links' && (
+                <section className="cs-rfi-learn" aria-labelledby="rfi-learn-title">
+                  <h2 id="rfi-learn-title">{config.learnTitle}</h2>
+                  <p>{config.learnText}</p>
+                  <div className="cs-rfi-learn-links">
+                    {config.learnLinks.map((l) => (
+                      <Link key={l.href} href={l.href}>
+                        {l.label}
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {config.learn !== 'links' && (
+                <section className="cs-rfi-learn" aria-labelledby="rfi-learn-title">
+                  <h2 id="rfi-learn-title">Not sure which part you need?</h2>
+                  <p>Quick pictures to help you fill in the specs.</p>
+                  <div className="cs-rfi-diagrams">
+                    <figure className="cs-rfi-diagram-card">
+                      <PitchDiagram />
+                      <figcaption>
+                        <strong>Pitch</strong>
+                        <span>
+                          The distance between conductors. It must match your
+                          connector.
+                        </span>
+                      </figcaption>
+                    </figure>
+                    <figure className="cs-rfi-diagram-card">
+                      <ZifDiagram />
+                      <figcaption>
+                        <strong>ZIF or non-ZIF</strong>
+                        <span>
+                          ZIF opens with a lever. Non-ZIF grips the cable
+                          directly.
+                        </span>
+                      </figcaption>
+                    </figure>
+                    <figure className="cs-rfi-diagram-card">
+                      <CableDiagram />
+                      <figcaption>
+                        <strong>Cable ends</strong>
+                        <span>
+                          Tell us the positions, length and contact side.
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </div>
+                  <div className="cs-rfi-learn-links">
+                    <Link href="/tools/ffc-fpc-pitch-calculator/">
+                      FFC/FPC pitch calculator
+                    </Link>
+                    <Link href="/tools/ffc-fpc-design-review-checklist/">
+                      Design review checklist
+                    </Link>
+                    <Link href={`/categories/${category}/`}>
+                      All FPC/FFC guides
+                    </Link>
+                  </div>
+                </section>
+              )}
             </>
           ) : (
             <>
