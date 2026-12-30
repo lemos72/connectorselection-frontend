@@ -151,6 +151,108 @@ a {
   }
 }
 
+/* --- Mobile menu: below 900px the header shows the logo and a Menu button;
+   tapping it (HeaderMenuButton adds .cs-header-open) opens the links, search
+   and Contact Us as one vertical panel. Desktop is unchanged. --- */
+.cs-menu-btn {
+  display: none;
+}
+@media (max-width: 900px) {
+  .cs-header-inner {
+    gap: 0.5rem;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .cs-header-open {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+  .cs-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    padding: 0.5rem 0.9rem;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .cs-menu-btn-icon {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .cs-menu-btn-icon span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 1px;
+  }
+  .cs-header .cs-nav,
+  .cs-header .cs-header-actions {
+    display: none;
+    flex-basis: 100%;
+  }
+  .cs-header-open .cs-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .cs-header-open .cs-nav > a,
+  .cs-header-open .cs-nav-dropdown-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 0;
+    font-size: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cs-header-open .cs-nav-dropdown {
+    display: block;
+  }
+  .cs-header-open .cs-nav-dropdown-menu {
+    position: static;
+    min-width: 0;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0.25rem 0 0.25rem 1rem;
+    background: transparent;
+  }
+  .cs-header-open .cs-nav-dropdown-item {
+    white-space: normal;
+    padding: 0.6rem 0;
+  }
+  .cs-header-open .cs-header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.75rem 0 0.5rem;
+  }
+  .cs-header-open .cs-nav-search {
+    width: 100%;
+  }
+  .cs-header-open .cs-nav-search-input,
+  .cs-header-open .cs-nav-search-input:focus {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .cs-header-open .cs-header-cta {
+    text-align: center;
+  }
+}
+
 /* --- Header actions: search + persistent Contact CTA --- */
 .cs-header-actions {
   display: flex;

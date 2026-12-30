@@ -3,6 +3,7 @@ import { getCategories } from '../lib/strapi';
 import NavCategoriesDropdown from './NavCategoriesDropdown';
 import NavToolsDropdown from './NavToolsDropdown';
 import NavSearch from './NavSearch';
+import HeaderMenuButton from './HeaderMenuButton';
 
 export default async function Header() {
   const categories = (await getCategories().catch(() => [])).map((c) => ({ id: c.id, slug: c.slug, Name: c.Name || c.name }));
@@ -17,7 +18,9 @@ export default async function Header() {
           <span className="cs-brand-sub">Interconnect Knowledge Base</span>
         </Link>
 
-        <nav className="cs-nav" aria-label="Primary">
+        <HeaderMenuButton />
+
+        <nav className="cs-nav" id="cs-primary-nav" aria-label="Primary">
           <Link href="/articles/" prefetch={false}>Articles</Link>
           <NavCategoriesDropdown categories={categories} />
           <Link href="/blog/" prefetch={false}>Blog</Link>

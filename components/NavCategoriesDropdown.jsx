@@ -9,12 +9,23 @@ export default function NavCategoriesDropdown({ categories }) {
 
   useEffect(() => {
     function handleClickOutside(e) {
+      // In the mobile menu the list sits in the page flow, so collapsing it on an
+      // outside click would shift the links under the visitor's finger.
+      if (window.matchMedia('(max-width: 900px)').matches) return;
       if (wrapRef.current && !wrapRef.current.contains(e.target)) {
         setOpen(false);
       }
     }
+    // The mobile menu announces when it closes, so lists do not stay expanded.
+    function handleMenuClose() {
+      setOpen(false);
+    }
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    window.addEventListener('cs-menu-close', handleMenuClose);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('cs-menu-close', handleMenuClose);
+    };
   }, []);
 
   return (
