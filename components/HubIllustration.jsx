@@ -134,6 +134,88 @@ function Custom() {
   );
 }
 
+// High-speed signal integrity: differential pair with a signal wave and an eye
+function SignalIntegrity() {
+  return (
+    <Frame label="Differential signal pair and an eye diagram">
+      <path d="M30 40 H120 M30 60 H120" strokeWidth="2.5" />
+      <path d="M30 40 q10 -14 20 0 t20 0 t20 0 t20 0" stroke={COPPER} />
+      <path d="M30 60 q10 14 20 0 t20 0 t20 0 t20 0" stroke={COPPER} />
+      <rect x="170" y="22" width="110" height="76" rx="3" fill="#fff" />
+      <path d="M180 60 q22 -34 45 0 q22 34 45 0 M180 60 q22 34 45 0 q22 -34 45 0" />
+      <path d="M215 52 l20 0 l8 8 l-8 8 l-20 0 l-8 -8 z" stroke={COPPER} />
+    </Frame>
+  );
+}
+
+// Cables & coax: coaxial cable cross-section beside a bundle of wires
+function CableCoax() {
+  return (
+    <Frame label="Coaxial cable cross-section and a wire bundle">
+      <circle cx="96" cy="60" r="38" fill="#fff" />
+      <circle cx="96" cy="60" r="28" />
+      <circle cx="96" cy="60" r="10" fill={COPPER} stroke={COPPER} />
+      <path d="M134 60 H196" strokeWidth="2.5" />
+      <path d="M134 50 H196 M134 70 H196" stroke={SOFT} strokeWidth="2.5" />
+      <rect x="196" y="40" width="40" height="40" rx="3" fill="#fff" />
+      {[208, 224].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="52" r="3" stroke={COPPER} />
+          <circle cx={x} cy="68" r="3" stroke={COPPER} />
+        </g>
+      ))}
+      <path d="M236 52 H280 M236 68 H280" />
+    </Frame>
+  );
+}
+
+// Board-to-board: two boards joined by a stacking connector
+function BoardToBoard() {
+  return (
+    <Frame label="Two circuit boards joined by a stacking connector">
+      <rect x="70" y="26" width="180" height="10" rx="2" fill="#fff" />
+      <rect x="70" y="84" width="180" height="10" rx="2" fill="#fff" />
+      <rect x="126" y="36" width="68" height="48" rx="2" fill="#fff" />
+      {[138, 150, 162, 174, 186].map((x) => (
+        <line key={x} x1={x} y1="42" x2={x} y2="78" stroke={COPPER} />
+      ))}
+      <path d="M214 36 V84 M208 36 H220 M208 84 H220" stroke={COPPER} />
+      <path d="M90 22 h20 M90 98 h20" stroke={SOFT} strokeWidth="2.5" />
+    </Frame>
+  );
+}
+
+// Floating connector: housing free to move inside its frame
+function Floating() {
+  return (
+    <Frame label="Connector housing floating within a mounting frame">
+      <rect x="90" y="26" width="140" height="68" rx="4" fill="#fff" />
+      <rect x="126" y="44" width="68" height="32" rx="3" fill="#fff" stroke={COPPER} />
+      {[140, 152, 164, 176].map((x) => (
+        <line key={x} x1={x} y1="52" x2={x} y2="68" stroke={COPPER} />
+      ))}
+      <path d="M98 60 H120 M222 60 H200" strokeDasharray="1 6" />
+      <path d="M108 60 l6 -5 M108 60 l6 5 M212 60 l-6 -5 M212 60 l-6 5" stroke={COPPER} />
+      <path d="M160 34 V40 M160 80 V86" stroke={SOFT} strokeWidth="2.5" />
+    </Frame>
+  );
+}
+
+// Fundamentals: a pin row with a pitch dimension line
+function Fundamentals() {
+  return (
+    <Frame label="Connector pin row with a pitch dimension">
+      <rect x="70" y="36" width="180" height="40" rx="3" fill="#fff" />
+      {[94, 124, 154, 184, 214].map((x) => (
+        <circle key={x} cx={x} cy="56" r="5" stroke={COPPER} />
+      ))}
+      <path d="M124 90 H154 M124 84 V96 M154 84 V96" stroke={COPPER} />
+      <path d="M132 86 L124 90 L132 94 M146 86 L154 90 L146 94" stroke={COPPER} />
+      <path d="M262 36 V76 M256 36 H268 M256 76 H268" stroke={SOFT} strokeWidth="2.5" />
+    </Frame>
+  );
+}
+
 // Fallback: a generic row of connector pins
 function Generic() {
   return (
@@ -156,6 +238,11 @@ const BY_SLUG = {
   'automotive-connectors': Auto,
   'ai-data-center-interconnects': Ai,
   'custom-connector-requests': Custom,
+  'high-speed-signal-integrity': SignalIntegrity,
+  'cables-coax-harness-assemblies': CableCoax,
+  'board-to-board-wire-to-board-connectors': BoardToBoard,
+  'floating-connectors': Floating,
+  'connector-fundamentals': Fundamentals,
 };
 
 export default function HubIllustration({ slug }) {

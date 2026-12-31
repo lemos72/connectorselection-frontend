@@ -26,6 +26,12 @@ const HUB_NAMES = {
   'ai-data-center-interconnects': 'AI / GPU Data Center Interconnect',
   'fpc-ffc-connector-selection': 'FFC/FPC Connector Selection',
   'custom-connector-requests': 'Custom & Hard-to-Find Connector Requests',
+  'automotive-connectors': 'Automotive Connectors',
+  'high-speed-signal-integrity': 'High-Speed Signal Integrity & Interconnects',
+  'cables-coax-harness-assemblies': 'Cables, Coax & Harness Assemblies',
+  'board-to-board-wire-to-board-connectors': 'Board-to-Board & Wire-to-Board Connectors',
+  'floating-connectors': 'Floating Connectors',
+  'connector-fundamentals': 'Connector Fundamentals',
 };
 const RELATED_HUBS = {
   'ocp-server-interconnects': ['pcie-cem-connectors', 'ai-data-center-interconnects'],
@@ -33,6 +39,12 @@ const RELATED_HUBS = {
   'ai-data-center-interconnects': ['pcie-cem-connectors', 'ocp-server-interconnects'],
   'fpc-ffc-connector-selection': ['custom-connector-requests'],
   'custom-connector-requests': ['fpc-ffc-connector-selection'],
+  'automotive-connectors': ['floating-connectors', 'board-to-board-wire-to-board-connectors'],
+  'high-speed-signal-integrity': ['cables-coax-harness-assemblies', 'board-to-board-wire-to-board-connectors'],
+  'cables-coax-harness-assemblies': ['high-speed-signal-integrity', 'connector-fundamentals'],
+  'board-to-board-wire-to-board-connectors': ['floating-connectors', 'connector-fundamentals'],
+  'floating-connectors': ['board-to-board-wire-to-board-connectors', 'automotive-connectors'],
+  'connector-fundamentals': ['board-to-board-wire-to-board-connectors', 'cables-coax-harness-assemblies'],
 };
 
 // Optional call-to-action button in the hero. Only hubs listed here show one.
